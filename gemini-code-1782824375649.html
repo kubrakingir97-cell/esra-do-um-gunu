@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Esra!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe5ec, #ffeb3b, #e0f7fa);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            margin: 20px auto;
+            border: 4px dashed #ffb6c1;
+        }
+
+        .cat-deco {
+            font-size: 2.5rem;
+            position: absolute;
+            animation: bounce 2s ease infinite;
+        }
+        .cat-1 { top: -20px; left: 20px; }
+        .cat-2 { top: -20px; right: 20px; }
+        .cat-3 { bottom: -20px; left: 30px; }
+        .cat-4 { bottom: -20px; right: 30px; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            margin: 15px 0;
+        }
+
+        h1 {
+            color: #ff5e7e;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px #fff;
+            margin-bottom: 5px;
+        }
+
+        .sub-title {
+            font-size: 1.1rem;
+            color: #7b1fa2;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .letter {
+            background: #fffaf0;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            border-left: 5px solid #ffba08;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+            white-space: pre-line;
+        }
+
+        .music-box {
+            margin-top: 25px;
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            border: 2px solid #81c784;
+        }
+
+        .music-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .music-btn:hover {
+            background: #388e3c;
+            transform: scale(1.05);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            top: -10px;
+            z-index: 999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span class="cat-deco cat-1">🐱✨</span>
+        <span class="cat-deco cat-2">🌈🐱</span>
+        <span class="cat-deco cat-3">🐾💖</span>
+        <span class="cat-deco cat-4">🐈🎉</span>
+
+        <h1>İyi Ki Doğdun Esra'm!</h1>
+        <div class="sub-title">Hayatımın En Renkli, En Kıymetli Parçasına... 🌸</div>
+
+        <!-- Hazırladığımız Anime Görsel -->
+        <img src="http://googleusercontent.com/image_generation_content/295" alt="Biz" class="profile-img">
+
+        <!-- Duygusal Mektup -->
+        <div class="letter">
+            Canım Esra'm,
+
+            Hayatın karmaşası içinde bana her zaman neşe veren, cıvıl cıvıl enerjinle dünyamı güzelleştiren ve varlığıyla bana her an huzur veren en kıymetlim... Bugün senin günün! 
+
+            Seninle geçen her an, tıpkı bu sayfadaki renkli kediler gibi hayatıma tatlılık, sıcaklık ve sonsuz bir mutluluk katıyor. Yanında kendimi en güvende, en mutlu hissettiğim dostum, sırdaşım, canım arkadaşım olduğun için çok şanslıyım. 
+
+            Yeni yaşında kalbinden geçen tüm güzellikler, yüzündeki o sıcacık gülümseme gibi hayatına dolsun. İyi ki doğdun, iyi ki benim arkadaşım oldun. Seni çok seviyorum! 💕
+        </div>
+
+        <!-- Müzik Kutusu -->
+        <div class="music-box">
+            <span>🎵 Sezen Aksu - Ah İstanbul İstanbul Olalı</span>
+            <button class="music-btn" onclick="toggleMusic()">Müziği Aç / Kapat</button>
+        </div>
+    </div>
+
+    <!-- Şarkının yükleneceği audio elementi (Sayfa açıldığında hazır olması için link eklenmiştir) -->
+    <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+    <script>
+        function toggleMusic() {
+            var audio = document.getElementById("bg-music");
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff5e7e', '#ffba08', '#4caf50', '#00bcd4', '#9c27b0', '#ff4081'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                confetti.style.width = confetti.style.height = (Math.random() * 8 + 5) + 'px';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => { confetti.remove(); }, 5000);
+            }
+        }
+        window.onload = createConfetti;
+    </script>
+</body>
+</html>
